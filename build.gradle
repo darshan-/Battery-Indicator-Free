@@ -5,21 +5,22 @@ buildscript {
         maven {
             url "https://jitpack.io"
         }
-        jcenter()
     }
 
     dependencies {
-        classpath 'com.android.tools.build:gradle:7.0.3'
+        classpath 'com.android.tools.build:gradle:8.9.1'
     }
 }
 
 apply plugin: 'com.android.application'
 
 Properties secureProperties = new Properties()
-secureProperties.load(new FileInputStream("secure.properties"))
+if (file("secure.properties").exists()) secureProperties.load(new FileInputStream("secure.properties"))
 
 android {
-    compileSdkVersion 31
+    namespace 'com.darshancomputing.BatteryIndicator'
+    compileSdk 36
+    buildFeatures { buildConfig true }
     //buildToolsVersion "27.0.3" // With Android plugin 3.0.0+, automatically uses latest now
 
     configurations {
@@ -38,7 +39,7 @@ android {
 
     defaultConfig {
         minSdkVersion 26
-        targetSdkVersion 31
+        targetSdkVersion 36
 
         vectorDrawables.useSupportLibrary = false
 
@@ -103,7 +104,6 @@ repositories {
         // Alternative URL is 'https://dl.google.com/dl/android/maven2/'
         url "https://jitpack.io"
     }
-    jcenter()
 }
 
 gradle.projectsEvaluated {

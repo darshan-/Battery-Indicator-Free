@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-          package="com.darshancomputing.BatteryIndicator"
           xmlns:tools="http://schemas.android.com/tools"
           android:versionCode="026016"
           android:versionName="12.0.0"
@@ -8,6 +7,8 @@
   <!-- Permissions now considered "normal", automatically granted on API 23+ -->
   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
   <uses-permission android:name="android.permission.FOREGROUND_SERVICE" /><!-- Required on API 28+ -->
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
   <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
 
@@ -69,7 +70,11 @@
         android:name=".BatteryInfoService"
         android:process="com.darshancomputing.BatteryBot.BIS"
         android:icon="@drawable/battery"
-    />
+        android:foregroundServiceType="specialUse"
+    >
+      <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Persistent battery status notification requested by the user" />
+    </service>
 
     <receiver
         android:name=".BootCompletedReceiver"
